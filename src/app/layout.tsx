@@ -5,21 +5,21 @@ import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 export const metadata: Metadata = {
   title: {
-    default: "Mohite Farms | Farm-Fresh Khapli Wheat & Shalu Grains from Maharashtra",
-    template: "%s | Mohite Farms",
+    default: "PureOrigin | Farm-Fresh Khapli Wheat & Shalu Grains from Maharashtra",
+    template: "%s | PureOrigin",
   },
   description:
     "Naturally grown Khapli wheat and Shalu jowar, straight from our farm in Tondoli, Kadegaon, Maharashtra. Pure grains and freshly milled flour, delivered to your doorstep.",
   keywords: [
     "Khapli wheat", "emmer wheat", "Shalu jowar", "sorghum", "organic grains",
     "Maharashtra", "farm fresh", "Kadegaon", "natural farming", "whole wheat atta",
-    "jowar flour", "gluten free", "Mohite Farms",
+    "jowar flour", "gluten free", "PureOrigin",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Mohite Farms",
-    title: "Mohite Farms | Farm-Fresh Khapli Wheat & Shalu Grains",
+    siteName: "PureOrigin",
+    title: "PureOrigin | Farm-Fresh Khapli Wheat & Shalu Grains",
     description: "Naturally grown Khapli wheat and Shalu jowar from Tondoli, Kadegaon, Maharashtra.",
   },
   robots: {

@@ -53,13 +53,13 @@ export const translations = {
       label: 'Our Story',
       heading1: 'Rooted in Tradition,',
       heading2: 'Grown with Love',
-      p1: "Mohite Farms sits in Tondoli village, Kadegaon taluka, nestled in the fertile lands of Maharashtra's Sangli district. For generations, our family has cultivated ancient grain varieties — Khapli wheat and Shalu jowar — using time-tested, natural farming practices.",
+      p1: "PureOrigin sits in Tondoli village, Kadegaon taluka, nestled in the fertile lands of Maharashtra's Sangli district. Led by Shubham Mohite, our family cultivates heritage Khapli wheat and Shalu jowar using time-tested, natural farming practices.",
       p2: "We believe in bringing you grain the way it was meant to be: pure, unprocessed, and full of the goodness that only patient, natural farming can deliver.",
       learnMore: 'Learn More About Us',
     },
     // Why us
     why: {
-      label: 'Why Mohite Farms',
+      label: 'Why PureOrigin',
       heading: 'What Makes Us Different',
       items: [
         { title: 'Single-Origin Grains', desc: 'Every grain comes from our own farm in Tondoli. You know exactly where your food is grown.' },
@@ -139,12 +139,12 @@ export const translations = {
       label: 'हमारी कहानी',
       heading1: 'परंपरा में जड़ें,',
       heading2: 'प्यार से उगाया गया',
-      p1: 'मोहिते फार्म्स टोंडोली गांव, कडेगांव तालुका, महाराष्ट्र के सांगली जिले की उपजाऊ भूमि में स्थित है। पीढ़ियों से हमारे परिवार ने प्राचीन अनाज किस्में — खापली गेहूं और शाळू ज्वार — की खेती प्राकृतिक तरीकों से की है।',
+      p1: 'PureOrigin टोंडोली गांव, कडेगांव तालुका, महाराष्ट्र के सांगली जिले की उपजाऊ भूमि में स्थित है। पीढ़ियों से हमारे परिवार ने प्राचीन अनाज किस्में — खापली गेहूं और शाळू ज्वार — की खेती प्राकृतिक तरीकों से की है।',
       p2: 'हम आपको अनाज उस तरह देना चाहते हैं जैसा होना चाहिए: शुद्ध, अप्रसंस्कृत, और केवल धैर्यपूर्ण प्राकृतिक खेती से मिलने वाली भलाई से भरा।',
       learnMore: 'हमारे बारे में और जानें',
     },
     why: {
-      label: 'मोहिते फार्म्स क्यों',
+      label: 'PureOrigin क्यों',
       heading: 'हम क्या अलग करते हैं',
       items: [
         { title: 'एकल-मूल अनाज', desc: 'हर अनाज टोंडोली में हमारे अपने खेत से आता है। आप जानते हैं कि आपका भोजन कहाँ उगाया जाता है।' },
@@ -221,12 +221,12 @@ export const translations = {
       label: 'आमची कहाणी',
       heading1: 'परंपरेत रुजलेले,',
       heading2: 'प्रेमाने पिकवलेले',
-      p1: 'मोहिते फार्म्स टोंडोळी गाव, कडेगाव तालुका, महाराष्ट्राच्या सांगली जिल्ह्यातील सुपीक जमिनीत वसलेले आहे. पिढ्यानपिढ्या आमच्या कुटुंबाने प्राचीन धान्य जाती — खापली गहू आणि शाळू ज्वारी — नैसर्गिक शेती पद्धतींनी पिकवल्या आहेत।',
+      p1: 'PureOrigin टोंडोळी गाव, कडेगाव तालुका, महाराष्ट्राच्या सांगली जिल्ह्यातील सुपीक जमिनीत वसलेले आहे. पिढ्यानपिढ्या आमच्या कुटुंबाने प्राचीन धान्य जाती — खापली गहू आणि शाळू ज्वारी — नैसर्गिक शेती पद्धतींनी पिकवल्या आहेत।',
       p2: 'आम्हाला तुम्हाला धान्य त्या प्रकारे द्यायचे आहे जसे ते असावे: शुद्ध, अप्रक्रिया केलेले, आणि केवळ संयमी नैसर्गिक शेतीतून मिळणाऱ्या चांगुलपणाने भरलेले।',
       learnMore: 'आमच्याबद्दल अधिक जाणून घ्या',
     },
     why: {
-      label: 'मोहिते फार्म्स का',
+      label: 'PureOrigin का',
       heading: 'आम्ही काय वेगळे करतो',
       items: [
         { title: 'एकल-मूळ धान्य', desc: 'प्रत्येक धान्य टोंडोळीतील आमच्या स्वतःच्या शेतातून येते. तुम्हाला माहित आहे तुमचे अन्न कुठे पिकवले जाते।' },

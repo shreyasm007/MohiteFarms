@@ -112,7 +112,7 @@ function LoginContent() {
             </div>
           </Link>
           <h1 className="text-2xl font-heading font-bold text-forest-dark mt-4 mb-1">
-            Welcome to Mohite Farms
+            Welcome to PureOrigin
           </h1>
           <p className="text-earth-light text-sm">
             Sign in to continue to checkout

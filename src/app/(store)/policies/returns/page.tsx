@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Return & Refund Policy',
-  description: 'Mohite Farms return and refund policy for damaged or incorrect products.',
+  description: 'PureOrigin return and refund policy for damaged or incorrect products.',
 };
 
 export default function ReturnsPolicyPage() {
@@ -65,7 +65,7 @@ export default function ReturnsPolicyPage() {
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">How to Reach Us</h2>
               <p className="text-sm text-earth">
                 For returns or refunds, contact us via{' '}
-                <a href="https://wa.me/919XXXXXXXXX" className="text-forest font-semibold hover:underline">WhatsApp</a>
+                <a href="https://wa.me/918530345575" className="text-forest font-semibold hover:underline">WhatsApp</a>
                 {' '}or email{' '}
                 <a href="mailto:contact@mohitefarms.com" className="text-forest font-semibold hover:underline">contact@mohitefarms.com</a>.
               </p>

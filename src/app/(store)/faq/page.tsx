@@ -107,7 +107,7 @@ export default function FAQPage() {
               We&apos;re happy to help. Reach out to us anytime.
             </p>
             <a
-              href="https://wa.me/919XXXXXXXXX"
+              href="https://wa.me/918530345575"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary px-8"

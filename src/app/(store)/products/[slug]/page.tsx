@@ -36,9 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: product.name,
-    description: product.short_description || product.description || `Buy ${product.name} from Mohite Farms`,
+    description: product.short_description || product.description || `Buy ${product.name} from PureOrigin`,
     openGraph: {
-      title: `${product.name} | Mohite Farms`,
+      title: `${product.name} | PureOrigin`,
       description: product.short_description || '',
       images: product.images?.[0] ? [product.images[0]] : [],
     },

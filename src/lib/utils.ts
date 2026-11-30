@@ -73,5 +73,5 @@ export const INDIAN_STATES = [
   'Ladakh', 'Lakshadweep', 'Puducherry',
 ];
 
-export const WHATSAPP_NUMBER = '919XXXXXXXXX'; // Update with actual number
+export const WHATSAPP_NUMBER = '918530345575';
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;

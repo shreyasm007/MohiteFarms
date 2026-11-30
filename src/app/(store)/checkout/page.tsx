@@ -149,7 +149,7 @@ export default function CheckoutPage() {
         key: data.data.key_id,
         amount: data.data.amount,
         currency: data.data.currency,
-        name: 'Mohite Farms',
+        name: 'PureOrigin',
         description: 'Farm-fresh grains & flour',
         order_id: data.data.order_id,
         handler: async (response: RazorpayPaymentResponse) => {

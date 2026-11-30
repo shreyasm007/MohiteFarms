@@ -24,7 +24,7 @@ export function HomeContent() {
         <div className="absolute inset-0">
           <Image
             src="/images/hero-banner.png"
-            alt="Golden wheat fields at Mohite Farms"
+            alt="Golden wheat fields at PureOrigin"
             fill
             className="object-cover"
             priority

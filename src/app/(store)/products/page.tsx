@@ -6,7 +6,7 @@ import type { Product, Category } from '@/lib/types';
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Shop naturally grown Khapli wheat grain, Khapli wheat atta, Shalu jowar grain, and Shalu jowar flour from Mohite Farms.',
+  description: 'Shop naturally grown Khapli wheat grain, Khapli wheat atta, Shalu jowar grain, and Shalu jowar flour from PureOrigin.',
 };
 
 async function getProducts(): Promise<Product[]> {

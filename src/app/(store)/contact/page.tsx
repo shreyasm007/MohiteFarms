@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Get in touch with Mohite Farms. Reach us via WhatsApp, phone, or email.',
+  description: 'Get in touch with PureOrigin. Reach us via WhatsApp, phone, or email.',
 };
 
 export default function ContactPage() {
@@ -25,12 +25,12 @@ export default function ContactPage() {
             {/* Contact Info */}
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-xl mb-6">
-                Reach Out to Us
+                Reach Out to Shubham Mohite
               </h2>
 
               <div className="space-y-5">
                 <a
-                  href="https://wa.me/919XXXXXXXXX"
+                  href="https://wa.me/918530345575"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-4 p-4 bg-green-50 rounded-xl border border-green-200 hover:shadow-md transition-all group"
@@ -41,7 +41,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-forest-dark">WhatsApp (Preferred)</p>
                     <p className="text-sm text-earth-light mt-0.5">Fastest way to reach us</p>
-                    <p className="text-sm text-green-700 font-medium mt-1">+91 9XXX XXX XXX</p>
+                    <p className="text-sm text-green-700 font-medium mt-1">+91 8530345575</p>
                   </div>
                 </a>
 
@@ -51,8 +51,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-forest-dark">Phone</p>
-                    <a href="tel:+919XXXXXXXXX" className="text-sm text-earth hover:text-forest transition-colors">
-                      +91 9XXX XXX XXX
+                    <a href="tel:+918530345575" className="text-sm text-earth hover:text-forest transition-colors">
+                      +91 8530345575
                     </a>
                   </div>
                 </div>

@@ -5,7 +5,7 @@ import { MapPin, Wheat, Sun, Droplets, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about Mohite Farms — a family-run farm in Tondoli, Kadegaon, Maharashtra, growing Khapli wheat and Shalu jowar naturally.',
+  description: 'Learn about PureOrigin and our commitment to pure, naturally grown Khapli wheat and Shalu jowar from Maharashtra.',
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <section className="relative h-[50vh] md:h-[60vh] flex items-end overflow-hidden">
         <Image
           src="/images/about-farm.png"
-          alt="Mohite Farms in Tondoli, Kadegaon"
+          alt="PureOrigin family farm in Tondoli, Kadegaon"
           fill
           className="object-cover"
           priority
@@ -35,13 +35,13 @@ export default function AboutPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-forest-dark mb-6">
-              From Tondoli, With Care
+              Pure by Nature, Rooted in Tondoli
             </h2>
             <div className="prose text-earth leading-relaxed space-y-4">
               <p>
-                Mohite Farms is located in <strong>Tondoli village, Kadegaon taluka, Sangli district</strong> — 
-                in the heart of Maharashtra&apos;s fertile Deccan Plateau. Our family has been farming this 
-                land for generations, growing ancient grain varieties the way they were always meant to be grown.
+                PureOrigin is a family-run farm led by <strong>Shubham Mohite</strong> in <strong>Tondoli village, Kadegaon taluka, Sangli district</strong> —
+                in the heart of Maharashtra&apos;s fertile Deccan Plateau. Our family has been farming this
+                land for generations, growing ancient grains with care for the soil and the food it provides.
               </p>
               <p>
                 We specialize in two heritage grains: <strong>Khapli wheat (Emmer wheat)</strong> and 
@@ -54,6 +54,11 @@ export default function AboutPage() {
                 We rely on natural soil health, crop rotation, and traditional knowledge passed down through 
                 our family. The result is grain that tastes the way grain should taste — wholesome, nutty, 
                 and full of character.
+              </p>
+              <p>
+                Our approach is rooted in natural farming and a commitment to purity. While we follow
+                these practices, our products are not currently certified organic. We believe you deserve
+                to know how your food is grown and welcome your questions.
               </p>
               <p>
                 We process everything close to the farm. Our wheat atta is stone-ground in small batches, 
@@ -125,7 +130,7 @@ export default function AboutPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Mohite Farms Location"
+              title="PureOrigin Farm Location"
             />
           </div>
         </div>

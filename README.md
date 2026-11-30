@@ -1,6 +1,6 @@
-# Mohite Farms — E-Commerce Platform
+# PureOrigin — E-Commerce Platform
 
-A full-stack e-commerce website for **Mohite Farms**, a farmer-led Maharashtra brand selling Khapli wheat and Shalu jowar products. Built with Next.js, TypeScript, Tailwind CSS, Supabase, and Razorpay.
+A full-stack e-commerce website for **PureOrigin**, a farmer-led Maharashtra brand led by Shubham Mohite and selling Khapli wheat and Shalu jowar products. Built with Next.js, TypeScript, Tailwind CSS, Supabase, and Razorpay.
 
 ## Tech Stack
 
@@ -113,8 +113,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. Sign in with your Google account or phone number
 2. Navigate to `/admin`
-3. The middleware protects admin routes — only authenticated users can access them
-4. **Important**: To restrict admin to specific users, update the middleware check in `src/lib/supabase/middleware.ts` to verify against a list of admin email/phone numbers
+3. The middleware protects admin routes, but currently **any authenticated user** can access them and the admin APIs. Restrict both the pages and APIs to authorized administrators before opening the store to customers.
+
+### Add Available Products
+
+1. Complete the Supabase setup above and sign in, then open `/admin/products/new`. The schema includes sample products and stock; review, update, or deactivate them before selling.
+2. Enter the product name, description, category, and images. The slug is generated from the name.
+3. Under **Pack Sizes & Pricing**, select **Add Variant** and enter its pack size, weight in grams, price, and a stock quantity greater than zero. Add more variants for other pack sizes.
+4. Keep **Active (visible in store)** checked. Optionally select **Featured on homepage**, then choose **Create Product**.
+5. To replenish stock later, open `/admin/products`, edit the product, update its variant stock, and save. A variant with zero stock cannot be purchased.
 
 ## Deployment on Vercel
 
@@ -177,20 +184,12 @@ src/
 ## Customization
 
 ### Update Contact Info
-- Search for `919XXXXXXXXX` and replace with your actual WhatsApp/phone number
+- The phone and WhatsApp contact is Shubham Mohite at +91 8530345575; confirm the number is registered with WhatsApp
 - Update `contact@mohitefarms.com` with your email
 - Update the Google Maps embed in the About page
 
 ### Admin Access Control
-To restrict admin access to specific users, modify `src/lib/supabase/middleware.ts`:
-
-```typescript
-// Add after the user check in admin route protection:
-const ADMIN_EMAILS = ['your-email@gmail.com'];
-if (!ADMIN_EMAILS.includes(user.email || '')) {
-  return NextResponse.redirect(new URL('/', request.url));
-}
-```
+Before launch, enforce an administrator authorization check on both `/admin` pages and every `/api/admin` endpoint. Authentication alone does not restrict access to administrators, and protecting only the pages does not secure the APIs.
 
 ## License
 

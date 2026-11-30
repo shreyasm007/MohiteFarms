@@ -14,7 +14,7 @@ export default function TermsPage() {
           <div className="bg-white rounded-xl border border-sand/50 p-6 md:p-8 space-y-6 text-sm text-earth leading-relaxed">
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Acceptance of Terms</h2>
-              <p>By accessing and using the Mohite Farms website and placing orders, you agree to be bound by these Terms of Service.</p>
+              <p>By accessing and using the PureOrigin website and placing orders, you agree to be bound by these Terms of Service.</p>
             </div>
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Products & Pricing</h2>
@@ -38,7 +38,7 @@ export default function TermsPage() {
             </div>
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Limitation of Liability</h2>
-              <p>Mohite Farms shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website.</p>
+              <p>PureOrigin shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or website.</p>
             </div>
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Governing Law</h2>

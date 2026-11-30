@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Shipping Policy',
-  description: 'Mohite Farms shipping policy — delivery timelines, charges, and coverage.',
+  description: 'PureOrigin shipping policy — delivery timelines, charges, and coverage.',
 };
 
 export default function ShippingPolicyPage() {
@@ -64,7 +64,7 @@ export default function ShippingPolicyPage() {
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Questions?</h2>
               <p className="text-sm text-earth">
                 Contact us at{' '}
-                <a href="https://wa.me/919XXXXXXXXX" className="text-forest font-semibold hover:underline">
+                <a href="https://wa.me/918530345575" className="text-forest font-semibold hover:underline">
                   WhatsApp
                 </a>{' '}
                 or{' '}
