@@ -1,11 +1,12 @@
 'use client';
 
 import { MessageCircle } from 'lucide-react';
+import { siteConfig, whatsappLink } from '@/lib/site-config';
 
 export function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/918530345575?text=Hi%2C%20I%20have%20a%20query%20about%20PureOrigin%20products"
+      href={`${whatsappLink}?text=${encodeURIComponent(`Hi, I have a query about ${siteConfig.name} products`)}`}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-5 right-5 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-110 animate-float"

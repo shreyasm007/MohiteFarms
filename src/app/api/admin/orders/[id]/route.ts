@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { createServerClient } from '@supabase/ssr';
+import { isAdminUser } from '@/lib/supabase/admin';
 
 async function verifyAdmin(request: NextRequest) {
   const supabase = createServerClient(
@@ -14,7 +15,7 @@ async function verifyAdmin(request: NextRequest) {
     }
   );
   const { data: { user } } = await supabase.auth.getUser();
-  return user;
+  return user && isAdminUser(user.id) ? user : null;
 }
 
 interface RouteParams {

@@ -7,6 +7,7 @@ import { useCartStore } from '@/lib/store/cart';
 import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { siteConfig } from '@/lib/site-config';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 export function Header() {
@@ -66,11 +67,11 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center transition-transform group-hover:scale-110">
-              <span className="text-forest-dark font-bold text-sm font-heading">P</span>
+              <span className="text-forest-dark font-bold text-sm font-heading">{siteConfig.name.charAt(0)}</span>
             </div>
             <div className="flex flex-col">
               <span className="text-white font-heading font-bold text-lg leading-tight tracking-wide">
-                PureOrigin
+                {siteConfig.name}
               </span>
               <span className="text-gold-light text-[0.6rem] tracking-[0.2em] uppercase hidden sm:block">
                 {t.nav.farmToTable}

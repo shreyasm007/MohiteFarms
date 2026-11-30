@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { createServiceRoleClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/require-admin';
 import { Package, ShoppingCart, IndianRupee, AlertTriangle } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 
@@ -43,6 +44,7 @@ async function getRecentOrders() {
 }
 
 export default async function AdminDashboardPage() {
+  await requireAdmin();
   const stats = await getDashboardStats();
   const recentOrders = await getRecentOrders();
 

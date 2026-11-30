@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { notFound } from 'next/navigation';
 import { createServiceRoleClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/require-admin';
 import { ProductForm } from '@/components/admin/ProductForm';
 
 interface Props {
@@ -26,6 +27,7 @@ async function getCategories() {
 }
 
 export default async function EditProductPage({ params }: Props) {
+  await requireAdmin();
   const { id } = await params;
   const [product, categories] = await Promise.all([getProduct(id), getCategories()]);
 

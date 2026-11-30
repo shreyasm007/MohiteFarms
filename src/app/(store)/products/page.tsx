@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
 import { createServiceRoleClient } from '@/lib/supabase/server';
-import { ProductCard } from '@/components/products/ProductCard';
 import { ProductsFilter } from '@/components/products/ProductsFilter';
 import type { Product, Category } from '@/lib/types';
+import { siteConfig } from '@/lib/site-config';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Shop naturally grown Khapli wheat grain, Khapli wheat atta, Shalu jowar grain, and Shalu jowar flour from PureOrigin.',
+  description: `Shop naturally grown Khapli wheat grain, Khapli wheat atta, Shalu jowar grain, and Shalu jowar flour from ${siteConfig.name}.`,
 };
 
 async function getProducts(): Promise<Product[]> {

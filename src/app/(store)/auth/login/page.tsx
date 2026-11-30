@@ -6,13 +6,15 @@ import { createClient } from '@/lib/supabase/client';
 import { Phone, ArrowRight, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
+import { safeRedirect } from '@/lib/safe-redirect';
+import { siteConfig } from '@/lib/site-config';
 
 type AuthMode = 'options' | 'phone' | 'otp';
 
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/';
+  const redirect = safeRedirect(searchParams.get('redirect'));
   const [mode, setMode] = useState<AuthMode>('options');
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
@@ -44,7 +46,7 @@ function LoginContent() {
       },
     });
     if (error) {
-      toast.error('Failed to sign in with Google');
+      toast.error(error.message || 'Failed to sign in with Google');
       setLoading(false);
     }
   };
@@ -108,11 +110,11 @@ function LoginContent() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 group">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
-              <span className="text-forest-dark font-bold text-lg font-heading">M</span>
+              <span className="text-forest-dark font-bold text-lg font-heading">{siteConfig.name.charAt(0)}</span>
             </div>
           </Link>
           <h1 className="text-2xl font-heading font-bold text-forest-dark mt-4 mb-1">
-            Welcome to PureOrigin
+            Welcome to {siteConfig.name}
           </h1>
           <p className="text-earth-light text-sm">
             Sign in to continue to checkout

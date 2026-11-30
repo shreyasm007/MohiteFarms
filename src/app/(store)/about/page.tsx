@@ -2,10 +2,11 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Wheat, Sun, Droplets, ArrowRight } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about PureOrigin and our commitment to pure, naturally grown Khapli wheat and Shalu jowar from Maharashtra.',
+  description: `Learn about ${siteConfig.name} and our commitment to pure, naturally grown Khapli wheat and Shalu jowar from Maharashtra.`,
 };
 
 export default function AboutPage() {
@@ -15,7 +16,7 @@ export default function AboutPage() {
       <section className="relative h-[50vh] md:h-[60vh] flex items-end overflow-hidden">
         <Image
           src="/images/about-farm.png"
-          alt="PureOrigin family farm in Tondoli, Kadegaon"
+          alt={`${siteConfig.name} family farm in Tondoli, Kadegaon`}
           fill
           className="object-cover"
           priority
@@ -39,7 +40,7 @@ export default function AboutPage() {
             </h2>
             <div className="prose text-earth leading-relaxed space-y-4">
               <p>
-                PureOrigin is a family-run farm led by <strong>Shubham Mohite</strong> in <strong>Tondoli village, Kadegaon taluka, Sangli district</strong> —
+                {siteConfig.name} is a family-run farm led by <strong>{siteConfig.owner}</strong> in <strong>Tondoli village, Kadegaon taluka, Sangli district</strong> —
                 in the heart of Maharashtra&apos;s fertile Deccan Plateau. Our family has been farming this
                 land for generations, growing ancient grains with care for the soil and the food it provides.
               </p>
@@ -130,7 +131,7 @@ export default function AboutPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="PureOrigin Farm Location"
+              title={`${siteConfig.name} Farm Location`}
             />
           </div>
         </div>

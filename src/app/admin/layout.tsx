@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Package, ShoppingCart, Truck, LogOut, ChevronLeft } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
+import { siteConfig } from '@/lib/site-config';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -31,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <ChevronLeft className="w-4 h-4" /> Store
         </Link>
         <h1 className="font-heading font-bold text-lg">
-          <span className="text-gold">PureOrigin</span> Admin
+          <span className="text-gold">{siteConfig.name}</span> Admin
         </h1>
         <div className="ml-auto">
           <button onClick={handleSignOut} className="text-cream/60 hover:text-cream text-sm flex items-center gap-1 transition-colors">

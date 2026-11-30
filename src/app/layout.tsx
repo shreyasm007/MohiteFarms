@@ -2,24 +2,25 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: {
-    default: "PureOrigin | Farm-Fresh Khapli Wheat & Shalu Grains from Maharashtra",
-    template: "%s | PureOrigin",
+    default: `${siteConfig.name} | Farm-Fresh Khapli Wheat & Shalu Grains from Maharashtra`,
+    template: `%s | ${siteConfig.name}`,
   },
   description:
     "Naturally grown Khapli wheat and Shalu jowar, straight from our farm in Tondoli, Kadegaon, Maharashtra. Pure grains and freshly milled flour, delivered to your doorstep.",
   keywords: [
     "Khapli wheat", "emmer wheat", "Shalu jowar", "sorghum", "organic grains",
     "Maharashtra", "farm fresh", "Kadegaon", "natural farming", "whole wheat atta",
-    "jowar flour", "gluten free", "PureOrigin",
+    "jowar flour", "gluten free", siteConfig.name,
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "PureOrigin",
-    title: "PureOrigin | Farm-Fresh Khapli Wheat & Shalu Grains",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | Farm-Fresh Khapli Wheat & Shalu Grains`,
     description: "Naturally grown Khapli wheat and Shalu jowar from Tondoli, Kadegaon, Maharashtra.",
   },
   robots: {

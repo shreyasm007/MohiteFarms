@@ -7,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import type { Product, ProductVariant, Category } from '@/lib/types';
-import { createClient } from '@/lib/supabase/client';
 
 interface ProductFormProps {
   product?: Product;
@@ -78,32 +77,21 @@ export function ProductForm({ product, categories, isNew = false }: ProductFormP
     if (!files?.length) return;
 
     setUploading(true);
-    const supabase = createClient();
-
     try {
       const uploadedUrls: string[] = [];
       for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const ext = file.name.split('.').pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-
-        const { error } = await supabase.storage
-          .from('product-images')
-          .upload(fileName, file);
-
-        if (error) throw error;
-
-        const { data: urlData } = supabase.storage
-          .from('product-images')
-          .getPublicUrl(fileName);
-
-        uploadedUrls.push(urlData.publicUrl);
+        const body = new FormData();
+        body.append('file', files[i]);
+        const response = await fetch('/api/admin/uploads', { method: 'POST', body });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Failed to upload image');
+        uploadedUrls.push(data.url);
       }
 
       setForm((f) => ({ ...f, images: [...f.images, ...uploadedUrls] }));
       toast.success('Images uploaded');
     } catch (err) {
-      toast.error('Failed to upload images');
+      toast.error(err instanceof Error ? err.message : 'Failed to upload images');
     }
     setUploading(false);
   };
@@ -278,7 +266,7 @@ export function ProductForm({ product, categories, isNew = false }: ProductFormP
                 )}
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   multiple
                   className="hidden"
                   onChange={handleImageUpload}

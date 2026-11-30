@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { createServiceRoleClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/require-admin';
 import { formatPrice, formatDate, getOrderStatusColor, getPaymentStatusColor } from '@/lib/utils';
 import { Package } from 'lucide-react';
 
@@ -19,6 +20,7 @@ async function getOrders() {
 }
 
 export default async function AdminOrdersPage() {
+  await requireAdmin();
   const orders = await getOrders();
 
   return (

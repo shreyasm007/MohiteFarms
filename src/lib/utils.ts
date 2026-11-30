@@ -1,3 +1,5 @@
+import { phoneDigits, whatsappLink } from './site-config';
+
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -73,5 +75,5 @@ export const INDIAN_STATES = [
   'Ladakh', 'Lakshadweep', 'Puducherry',
 ];
 
-export const WHATSAPP_NUMBER = '918530345575';
-export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const WHATSAPP_NUMBER = phoneDigits;
+export const WHATSAPP_LINK = whatsappLink;

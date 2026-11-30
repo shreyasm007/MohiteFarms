@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { ContactForm } from '@/components/ui/ContactForm';
+import { emailLink, phoneLink, siteConfig, whatsappLink } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Get in touch with PureOrigin. Reach us via WhatsApp, phone, or email.',
+  description: `Get in touch with ${siteConfig.name}. Reach us via WhatsApp, phone, or email.`,
 };
 
 export default function ContactPage() {
@@ -25,12 +27,12 @@ export default function ContactPage() {
             {/* Contact Info */}
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-xl mb-6">
-                Reach Out to Shubham Mohite
+                Reach Out to {siteConfig.owner}
               </h2>
 
               <div className="space-y-5">
                 <a
-                  href="https://wa.me/918530345575"
+                  href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-4 p-4 bg-green-50 rounded-xl border border-green-200 hover:shadow-md transition-all group"
@@ -41,7 +43,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-forest-dark">WhatsApp (Preferred)</p>
                     <p className="text-sm text-earth-light mt-0.5">Fastest way to reach us</p>
-                    <p className="text-sm text-green-700 font-medium mt-1">+91 8530345575</p>
+                    <p className="text-sm text-green-700 font-medium mt-1">{siteConfig.phone}</p>
                   </div>
                 </a>
 
@@ -51,8 +53,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-forest-dark">Phone</p>
-                    <a href="tel:+918530345575" className="text-sm text-earth hover:text-forest transition-colors">
-                      +91 8530345575
+                    <a href={phoneLink} className="text-sm text-earth hover:text-forest transition-colors">
+                      {siteConfig.phone}
                     </a>
                   </div>
                 </div>
@@ -63,8 +65,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-forest-dark">Email</p>
-                    <a href="mailto:contact@mohitefarms.com" className="text-sm text-earth hover:text-forest transition-colors">
-                      contact@mohitefarms.com
+                    <a href={emailLink} className="text-sm text-earth hover:text-forest transition-colors">
+                      {siteConfig.email}
                     </a>
                   </div>
                 </div>
@@ -103,33 +105,7 @@ export default function ContactPage() {
               <h2 className="font-heading font-semibold text-forest-dark text-xl mb-6">
                 Send a Message
               </h2>
-              <form className="bg-white rounded-xl border border-sand/50 p-6 space-y-4">
-                <div>
-                  <label className="input-label">Your Name</label>
-                  <input type="text" className="input-field" placeholder="Full name" />
-                </div>
-                <div>
-                  <label className="input-label">Phone Number</label>
-                  <input type="tel" className="input-field" placeholder="+91 XXXXX XXXXX" />
-                </div>
-                <div>
-                  <label className="input-label">Email (optional)</label>
-                  <input type="email" className="input-field" placeholder="your@email.com" />
-                </div>
-                <div>
-                  <label className="input-label">Message</label>
-                  <textarea
-                    className="input-field min-h-[120px] resize-y"
-                    placeholder="How can we help you?"
-                  />
-                </div>
-                <button type="submit" className="btn-primary w-full py-3">
-                  Send Message
-                </button>
-                <p className="text-[0.65rem] text-earth-light text-center">
-                  Or reach out directly via WhatsApp for faster response.
-                </p>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

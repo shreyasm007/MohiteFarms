@@ -67,8 +67,10 @@ npm install
 
 1. Create a new Supabase project at [supabase.com](https://supabase.com)
 2. Go to **SQL Editor** and run `supabase/schema.sql` (creates tables, RLS, and seed data)
-3. Then run `supabase/setup.sql` (adds helper functions and additional policies)
+3. Then run `supabase/setup.sql` and `supabase/security.sql`. For an existing deployment, run `supabase/security.sql` as a migration before deploying these changes.
+   If a required table is missing, verify that the SQL Editor project reference matches the host in `NEXT_PUBLIC_SUPABASE_URL`. Do not rerun `schema.sql` on an existing or partially initialized database: it creates tables and sample data and is not a repeatable migration.
 4. **Storage**: Go to Storage → Create bucket `product-images` (set to public)
+   Remove any Storage policies that allow anonymous or authenticated users to insert, update, or delete objects in this bucket, including broad policies applying to all buckets. Uploads go through the admin API.
 5. **Auth Providers**:
    - Enable **Google** provider (add Client ID and Secret from Google Cloud)
    - Enable **Phone (OTP)** provider (configure Twilio or similar)
@@ -95,6 +97,7 @@ cp .env.example .env.local
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+ADMIN_USER_IDS=your-supabase-user-id
 NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
 RAZORPAY_KEY_SECRET=your-razorpay-secret
 RAZORPAY_WEBHOOK_SECRET=your-webhook-secret
@@ -113,7 +116,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. Sign in with your Google account or phone number
 2. Navigate to `/admin`
-3. The middleware protects admin routes, but currently **any authenticated user** can access them and the admin APIs. Restrict both the pages and APIs to authorized administrators before opening the store to customers.
+3. In Supabase Authentication → Users, copy your account's user ID. Set `ADMIN_USER_IDS` to that ID in `.env.local` and in your deployment environment, then restart or redeploy. Multiple IDs can be separated by commas. Without this setting, admin access is denied.
+4. Ensure the Supabase URL is the project root (for example `https://your-project.supabase.co`), not a `/rest/v1` URL. Configure Google in Supabase Auth and add the application callback URL under Auth URL Configuration.
 
 ### Add Available Products
 
@@ -139,9 +143,10 @@ git push origin main
 4. Deploy
 
 ### 3. Post-Deployment
-1. Update Supabase Auth redirect URLs with your Vercel domain
-2. Update Razorpay webhook URL to `https://your-domain.vercel.app/api/razorpay/webhook`
-3. Update Google OAuth redirect URI in Google Cloud Console
+1. In Vercel, assign `pureorigin-farm.vercel.app` to the project and set `NEXT_PUBLIC_APP_URL` to `https://pureorigin-farm.vercel.app` in the production environment, then redeploy. The app's Google sign-in callback is based on the browser's current origin.
+2. In Supabase Auth URL Configuration, set the Site URL to `https://pureorigin-farm.vercel.app` and add `https://pureorigin-farm.vercel.app/auth/callback` to the redirect allowlist. Keep `http://localhost:3000/auth/callback` for local development.
+3. Configure the Razorpay webhook URL as `https://pureorigin-farm.vercel.app/api/razorpay/webhook` when setting up payments.
+4. The Google Cloud OAuth callback remains the Supabase project's `https://<project-ref>.supabase.co/auth/v1/callback`; changing the website domain does not change it.
 
 ## Project Structure
 
@@ -184,12 +189,14 @@ src/
 ## Customization
 
 ### Update Contact Info
-- The phone and WhatsApp contact is Shubham Mohite at +91 8530345575; confirm the number is registered with WhatsApp
-- Update `contact@mohitefarms.com` with your email
+- Update the name, owner, email, and phone in `src/lib/site-config.ts`. Phone and WhatsApp links are derived from the same number; confirm it is registered with WhatsApp.
 - Update the Google Maps embed in the About page
 
 ### Admin Access Control
-Before launch, enforce an administrator authorization check on both `/admin` pages and every `/api/admin` endpoint. Authentication alone does not restrict access to administrators, and protecting only the pages does not secure the APIs.
+Admin access is restricted by `ADMIN_USER_IDS` on both admin pages and APIs. Do not use a public `NEXT_PUBLIC_` prefix for this setting. Review existing Supabase Storage policies and remove any direct client write access to `product-images`.
+
+### Payment Operations
+Configure `RAZORPAY_WEBHOOK_SECRET` and a `payment.captured` webhook before accepting online payments. Online checkout does not reserve stock while payment is in progress; paid orders with insufficient stock receive a shortage note and require manual follow-up. Refunds must currently be tracked manually in Razorpay.
 
 ## License
 

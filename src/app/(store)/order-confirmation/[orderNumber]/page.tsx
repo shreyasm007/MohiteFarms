@@ -4,6 +4,7 @@ import { CheckCircle, Package, ArrowRight, Phone } from 'lucide-react';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { formatPrice, formatDate } from '@/lib/utils';
 import type { Order } from '@/lib/types';
+import { whatsappLink } from '@/lib/site-config';
 
 export const metadata: Metadata = { title: 'Order Confirmed' };
 
@@ -149,7 +150,7 @@ export default async function OrderConfirmationPage({ params }: Props) {
         <div className="max-w-2xl mx-auto mt-6 text-center">
           <p className="text-xs text-earth-light">
             Questions about your order?{' '}
-            <a href="https://wa.me/918530345575" className="text-forest font-semibold hover:underline inline-flex items-center gap-1">
+            <a href={whatsappLink} className="text-forest font-semibold hover:underline inline-flex items-center gap-1">
               <Phone className="w-3 h-3" /> WhatsApp us
             </a>
           </p>

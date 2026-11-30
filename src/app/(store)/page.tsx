@@ -1,7 +1,8 @@
 import { HomeContent } from '@/components/home/HomeContent';
 import { createServiceRoleClient } from '@/lib/supabase/server';
-import { ProductCard } from '@/components/products/ProductCard';
 import type { Product } from '@/lib/types';
+
+export const dynamic = 'force-dynamic';
 
 async function getFeaturedProducts(): Promise<Product[]> {
   try {
@@ -25,7 +26,6 @@ async function getFeaturedProducts(): Promise<Product[]> {
 }
 
 export default async function HomePage() {
-  // Featured products are fetched server-side but HomeContent handles display
-  // The client component HomeContent uses translations from context
-  return <HomeContent />;
+  const products = await getFeaturedProducts();
+  return <HomeContent products={products} />;
 }

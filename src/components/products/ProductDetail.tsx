@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Minus, Plus, ChevronLeft, Check, Truck } from 'lucide-react';
+import { ShoppingCart, Minus, Plus, ChevronLeft, Check, Truck, Wheat } from 'lucide-react';
 import { useCartStore } from '@/lib/store/cart';
 import { formatPrice, getDiscountPercent } from '@/lib/utils';
 import type { Product, ProductVariant } from '@/lib/types';
@@ -22,9 +22,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
 
-  const images = product.images?.length
-    ? product.images
-    : ['/images/placeholder-product.jpg'];
+  const images = product.images || [];
 
   const discount = selectedVariant?.compare_at_price
     ? getDiscountPercent(selectedVariant.price, selectedVariant.compare_at_price)
@@ -61,14 +59,14 @@ export function ProductDetail({ product }: ProductDetailProps) {
         {/* Images */}
         <div>
           <div className="relative aspect-square rounded-xl overflow-hidden bg-cream-dark mb-3">
-            <Image
+            {images[activeImage] ? <Image
               src={images[activeImage]}
               alt={product.name}
               fill
               className="object-cover"
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
-            />
+            /> : <Wheat className="absolute inset-0 m-auto w-16 h-16 text-forest/30" aria-hidden="true" />}
             {discount > 0 && (
               <span className="absolute top-4 left-4 badge badge-discount">
                 {discount}% OFF

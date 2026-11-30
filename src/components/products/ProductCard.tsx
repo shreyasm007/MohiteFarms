@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Wheat } from 'lucide-react';
 import { formatPrice, getDiscountPercent } from '@/lib/utils';
 import { useCartStore } from '@/lib/store/cart';
 import type { Product } from '@/lib/types';
@@ -33,19 +33,19 @@ export function ProductCard({ product }: ProductCardProps) {
     }
   };
 
-  const imageUrl = product.images?.[0] || '/images/placeholder-product.jpg';
+  const imageUrl = product.images?.[0];
 
   return (
     <Link href={`/products/${product.slug}`} className="block product-card group">
       {/* Image Container */}
       <div className="relative aspect-square overflow-hidden bg-cream-dark">
-        <Image
+        {imageUrl ? <Image
           src={imageUrl}
           alt={product.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-        />
+        /> : <Wheat className="absolute inset-0 m-auto w-12 h-12 text-forest/30" aria-hidden="true" />}
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {discount > 0 && (

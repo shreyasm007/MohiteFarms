@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { createServerClient } from '@supabase/ssr';
+import { validOrderRequest } from '@/lib/order-validation';
 
 export async function POST(request: NextRequest) {
   const razorpay = new Razorpay({
@@ -28,11 +29,15 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { items, address, payment_method } = body;
 
-    if (!items?.length || !address) {
+    if (!validOrderRequest(items, address) || (payment_method && payment_method !== 'online')) {
       return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 });
     }
 
     const supabase = createServiceRoleClient();
+    const { data: checkoutReady, error: readinessError } = await supabase.rpc('checkout_security_ready');
+    if (readinessError || checkoutReady !== true || !process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_WEBHOOK_SECRET === 'your-webhook-secret') {
+      return NextResponse.json({ success: false, error: 'Online checkout is not configured' }, { status: 503 });
+    }
 
     // Fetch variants and validate stock
     const variantIds = items.map((i: { variant_id: string }) => i.variant_id);
@@ -52,7 +57,7 @@ export async function POST(request: NextRequest) {
 
     for (const item of items) {
       const variant = variants.find((v: { id: string }) => v.id === item.variant_id);
-      if (!variant) {
+      if (!variant || !variant.is_active || !variant.product?.is_active) {
         return NextResponse.json({ success: false, error: `Product variant not found` }, { status: 400 });
       }
       if (variant.stock < item.quantity) {
@@ -141,9 +146,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Insert order items
-    await supabase.from('order_items').insert(
+    const { error: itemsError } = await supabase.from('order_items').insert(
       orderItems.map((item) => ({ ...item, order_id: dbOrder.id }))
     );
+    if (itemsError) {
+      await supabase.from('orders').delete().eq('id', dbOrder.id);
+      return NextResponse.json({ success: false, error: 'Failed to create order items' }, { status: 500 });
+    }
 
     return NextResponse.json({
       success: true,

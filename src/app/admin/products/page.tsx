@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { createServiceRoleClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/require-admin';
 import { Plus, Edit, Package } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 import { DeleteProductButton } from '@/components/admin/DeleteProductButton';
@@ -20,6 +21,7 @@ async function getProducts() {
 }
 
 export default async function AdminProductsPage() {
+  await requireAdmin();
   const products = await getProducts();
 
   return (

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Wheat } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { emailLink, phoneLink, siteConfig, whatsappLink } from '@/lib/site-config';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -18,10 +19,10 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4 group">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
-                <span className="text-forest-dark font-bold font-heading">P</span>
+                <span className="text-forest-dark font-bold font-heading">{siteConfig.name.charAt(0)}</span>
               </div>
               <div>
-                <span className="text-white font-heading font-bold text-xl">PureOrigin</span>
+                <span className="text-white font-heading font-bold text-xl">{siteConfig.name}</span>
                 <span className="block text-gold-light text-[0.65rem] tracking-[0.2em] uppercase">{t.nav.farmToTable}</span>
               </div>
             </Link>
@@ -83,23 +84,23 @@ export function Footer() {
             <h3 className="text-white font-heading font-semibold text-lg mb-4">{t.footer.getInTouch}</h3>
             <div className="space-y-3">
               <a
-                href="tel:+918530345575"
+                href={phoneLink}
                 className="flex items-center gap-2 text-sm hover:text-gold-light transition-colors"
               >
                 <Phone className="w-4 h-4 text-gold" />
-                +91 8530345575
+                {siteConfig.phone}
               </a>
               <a
-                href="mailto:contact@mohitefarms.com"
+                href={emailLink}
                 className="flex items-center gap-2 text-sm hover:text-gold-light transition-colors"
               >
                 <Mail className="w-4 h-4 text-gold" />
-                contact@mohitefarms.com
+                {siteConfig.email}
               </a>
             </div>
             <div className="mt-6">
               <a
-                href="https://wa.me/918530345575"
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
@@ -116,7 +117,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-cream/50">
-            © {new Date().getFullYear()} PureOrigin. {t.footer.copyright}
+            © {new Date().getFullYear()} {siteConfig.name}. {t.footer.copyright}
           </p>
           <p className="text-xs text-cream/40">{t.footer.madeWith}</p>
         </div>

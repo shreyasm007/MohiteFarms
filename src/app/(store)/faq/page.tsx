@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Metadata } from 'next';
 import { ChevronDown, HelpCircle } from 'lucide-react';
+import { siteConfig, whatsappLink } from '@/lib/site-config';
 
 const faqs = [
   {
@@ -43,7 +44,7 @@ const faqs = [
   },
   {
     q: 'How can I contact you?',
-    a: 'The easiest way to reach us is via WhatsApp. You can also email us at contact@mohitefarms.com. We typically respond within a few hours.',
+    a: `The easiest way to reach us is via WhatsApp. You can also email us at ${siteConfig.email}. We typically respond within a few hours.`,
   },
 ];
 
@@ -107,7 +108,7 @@ export default function FAQPage() {
               We&apos;re happy to help. Reach out to us anytime.
             </p>
             <a
-              href="https://wa.me/918530345575"
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary px-8"

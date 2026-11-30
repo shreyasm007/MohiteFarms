@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/client';
 import { formatPrice, calculateShipping, INDIAN_STATES } from '@/lib/utils';
 import type { DeliveryAddress, ShippingConfig, RazorpayPaymentResponse } from '@/lib/types';
 import toast from 'react-hot-toast';
+import { siteConfig } from '@/lib/site-config';
 
 type Step = 'address' | 'payment';
 
@@ -149,28 +150,33 @@ export default function CheckoutPage() {
         key: data.data.key_id,
         amount: data.data.amount,
         currency: data.data.currency,
-        name: 'PureOrigin',
+        name: siteConfig.name,
         description: 'Farm-fresh grains & flour',
         order_id: data.data.order_id,
         handler: async (response: RazorpayPaymentResponse) => {
-          // Verify payment
-          const verifyRes = await fetch('/api/razorpay/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              db_order_id: data.data.db_order_id,
-            }),
-          });
+          try {
+            const verifyRes = await fetch('/api/razorpay/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                db_order_id: data.data.db_order_id,
+              }),
+            });
 
-          const verifyData = await verifyRes.json();
-          if (verifyData.success) {
-            clearCart();
-            router.push(`/order-confirmation/${verifyData.data.order_number}`);
-          } else {
+            const verifyData = await verifyRes.json();
+            if (verifyData.success) {
+              clearCart();
+              router.push(`/order-confirmation/${verifyData.data.order_number}`);
+            } else {
+              toast.error('Payment verification failed. Contact support if amount was deducted.');
+              setLoading(false);
+            }
+          } catch {
             toast.error('Payment verification failed. Contact support if amount was deducted.');
+            setLoading(false);
           }
         },
         prefill: {

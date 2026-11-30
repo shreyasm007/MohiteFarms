@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { createServerClient } from '@supabase/ssr';
+import { validOrderRequest } from '@/lib/order-validation';
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,7 +24,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { items, address } = body;
 
-    if (!items?.length || !address) {
+    if (!validOrderRequest(items, address)) {
       return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 });
     }
 
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     for (const item of items) {
       const variant = variants.find((v: { id: string }) => v.id === item.variant_id);
-      if (!variant || variant.stock < item.quantity) {
+      if (!variant || !variant.is_active || !variant.product?.is_active || variant.stock < item.quantity) {
         return NextResponse.json({
           success: false,
           error: `Insufficient stock for ${variant?.product?.name || 'product'}`,
@@ -76,6 +77,10 @@ export async function POST(request: NextRequest) {
     let shippingCharge = 60;
     let codCharge = 0;
 
+    if (!shippingConf?.is_cod_available) {
+      return NextResponse.json({ success: false, error: 'Cash on delivery is unavailable' }, { status: 400 });
+    }
+
     if (shippingConf) {
       if (shippingConf.free_shipping_threshold && subtotal >= shippingConf.free_shipping_threshold) {
         shippingCharge = 0;
@@ -88,10 +93,8 @@ export async function POST(request: NextRequest) {
 
     const total = subtotal + shippingCharge + codCharge;
 
-    // Create order
-    const { data: order, error: orderError } = await supabase
-      .from('orders')
-      .insert({
+    const { data: order, error: orderError } = await supabase.rpc('place_cod_order', {
+      p_order: {
         user_id: user.id,
         customer_name: address.name,
         customer_email: address.email || user.email || '',
@@ -105,36 +108,17 @@ export async function POST(request: NextRequest) {
         shipping_charge: shippingCharge,
         cod_charge: codCharge,
         total,
-        payment_method: 'cod',
-        payment_status: 'pending',
-        status: 'confirmed',
-      })
-      .select()
-      .single();
+      },
+      p_items: orderItems,
+    });
 
     if (orderError) {
       return NextResponse.json({ success: false, error: 'Failed to create order' }, { status: 500 });
     }
 
-    // Insert items
-    await supabase.from('order_items').insert(
-      orderItems.map((item) => ({ ...item, order_id: order.id }))
-    );
-
-    // Deduct stock
-    for (const item of orderItems) {
-      const variant = variants.find((v: { id: string }) => v.id === item.variant_id);
-      if (variant) {
-        await supabase
-          .from('product_variants')
-          .update({ stock: Math.max(0, variant.stock - item.quantity) })
-          .eq('id', item.variant_id);
-      }
-    }
-
     return NextResponse.json({
       success: true,
-      data: { order_id: order.id, order_number: order.order_number },
+      data: order,
     });
   } catch (error) {
     console.error('COD order error:', error);

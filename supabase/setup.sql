@@ -3,27 +3,7 @@
 -- Run after schema.sql
 -- ============================================
 
--- Function to safely decrement stock
-CREATE OR REPLACE FUNCTION decrement_stock(p_variant_id UUID, p_quantity INTEGER)
-RETURNS VOID AS $$
-BEGIN
-  UPDATE product_variants
-  SET stock = GREATEST(0, stock - p_quantity)
-  WHERE id = p_variant_id;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
--- Policy to allow authenticated users to insert orders
-CREATE POLICY "Authenticated users can create orders" ON orders
-  FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
-
--- Policy to allow authenticated users to insert order items for their orders
-CREATE POLICY "Authenticated users can create order items" ON order_items
-  FOR INSERT
-  WITH CHECK (
-    order_id IN (SELECT id FROM orders WHERE user_id = auth.uid())
-  );
+-- Run security.sql after this file to configure transactional order processing.
 
 -- ============================================
 -- Supabase Storage Setup Instructions
@@ -36,11 +16,8 @@ CREATE POLICY "Authenticated users can create order items" ON order_items
 --    - Operation: SELECT
 --    - Target roles: (leave empty for all)
 --    - USING expression: true
--- 5. Add another policy:
---    - Policy name: "Allow authenticated uploads"
---    - Operation: INSERT
---    - Target roles: authenticated
---    - WITH CHECK expression: true
+-- 5. Do not grant public or authenticated users write access to this bucket.
+--    The application uploads images using its admin-authorized server endpoint.
 
 -- ============================================
 -- Supabase Auth Setup Instructions

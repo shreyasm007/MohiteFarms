@@ -18,9 +18,9 @@ export async function POST(request: NextRequest) {
     const expectedSignature = crypto
       .createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET)
       .update(rawBody)
-      .digest('hex');
+      .digest();
 
-    if (expectedSignature !== signature) {
+    if (!/^[0-9a-f]{64}$/i.test(signature) || !crypto.timingSafeEqual(expectedSignature, Buffer.from(signature, 'hex'))) {
       console.error('Webhook signature mismatch');
       return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
     }
@@ -33,47 +33,18 @@ export async function POST(request: NextRequest) {
         const payment = event.payload.payment.entity;
         const orderId = payment.order_id;
 
-        // Update order to paid + confirmed
-        await supabase
-          .from('orders')
-          .update({
-            payment_status: 'paid',
-            status: 'confirmed',
-            razorpay_payment_id: payment.id,
-          })
-          .eq('razorpay_order_id', orderId)
-          .eq('payment_status', 'pending'); // Only update if still pending
-
-        // Deduct stock
         const { data: order } = await supabase
           .from('orders')
-          .select('id')
+          .select('total')
           .eq('razorpay_order_id', orderId)
           .single();
-
-        if (order) {
-          const { data: orderItems } = await supabase
-            .from('order_items')
-            .select('variant_id, quantity')
-            .eq('order_id', order.id);
-
-          if (orderItems) {
-            for (const item of orderItems) {
-              const { data: variant } = await supabase
-                .from('product_variants')
-                .select('stock')
-                .eq('id', item.variant_id)
-                .single();
-
-              if (variant) {
-                await supabase
-                  .from('product_variants')
-                  .update({ stock: Math.max(0, variant.stock - item.quantity) })
-                  .eq('id', item.variant_id);
-              }
-            }
-          }
+        if (!order || payment.currency !== 'INR' || Number(payment.amount) !== Math.round(Number(order.total) * 100)) {
+          return NextResponse.json({ error: 'Payment does not match order' }, { status: 400 });
         }
+        const { error } = await supabase.rpc('finalize_paid_order', {
+          p_razorpay_order_id: orderId, p_payment_id: payment.id, p_signature: null,
+        });
+        if (error) return NextResponse.json({ error: 'Payment finalization failed' }, { status: 500 });
         break;
       }
 
@@ -82,18 +53,11 @@ export async function POST(request: NextRequest) {
         await supabase
           .from('orders')
           .update({ payment_status: 'failed' })
-          .eq('razorpay_order_id', payment.order_id);
+          .eq('razorpay_order_id', payment.order_id)
+          .eq('payment_status', 'pending');
         break;
       }
 
-      case 'refund.created': {
-        const refund = event.payload.refund.entity;
-        await supabase
-          .from('orders')
-          .update({ payment_status: 'refunded' })
-          .eq('razorpay_payment_id', refund.payment_id);
-        break;
-      }
     }
 
     return NextResponse.json({ status: 'ok' });

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { emailLink, siteConfig } from '@/lib/site-config';
 export const metadata: Metadata = { title: 'Privacy Policy' };
 export default function PrivacyPolicyPage() {
   return (
@@ -35,11 +36,11 @@ export default function PrivacyPolicyPage() {
             </div>
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Your Rights</h2>
-              <p>You can request access to, correction of, or deletion of your personal data by contacting us at contact@mohitefarms.com.</p>
+              <p>You can request access to, correction of, or deletion of your personal data by contacting us at {siteConfig.email}.</p>
             </div>
             <div>
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Contact</h2>
-              <p>For privacy-related queries, email us at <a href="mailto:contact@mohitefarms.com" className="text-forest font-semibold hover:underline">contact@mohitefarms.com</a>.</p>
+              <p>For privacy-related queries, email us at <a href={emailLink} className="text-forest font-semibold hover:underline">{siteConfig.email}</a>.</p>
             </div>
           </div>
         </div>

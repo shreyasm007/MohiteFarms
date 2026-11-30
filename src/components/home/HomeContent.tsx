@@ -4,17 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Truck, Wheat, ShieldCheck, Leaf } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { ProductCard } from '@/components/products/ProductCard';
+import type { Product } from '@/lib/types';
+import { siteConfig } from '@/lib/site-config';
 
 const WHY_ICONS = ['🌾', '🪨', '🚫', '👨‍🌾', '📦', '🤝'];
 
-const FALLBACK_PRODUCTS = [
-  { name: 'Khapli Wheat Grain', slug: 'khapli-wheat-grain', img: '/images/khapli-wheat-grain.png', price: '₹120' },
-  { name: 'Khapli Wheat Atta', slug: 'khapli-wheat-atta', img: '/images/khapli-wheat-atta.png', price: '₹140' },
-  { name: 'Shalu Grain', slug: 'shalu-grain', img: '/images/shalu-grain.png', price: '₹90' },
-  { name: 'Shalu Flour', slug: 'shalu-flour', img: '/images/shalu-flour.png', price: '₹100' },
-];
-
-export function HomeContent() {
+export function HomeContent({ products }: { products: Product[] }) {
   const { t } = useLanguage();
 
   return (
@@ -24,7 +20,7 @@ export function HomeContent() {
         <div className="absolute inset-0">
           <Image
             src="/images/hero-banner.png"
-            alt="Golden wheat fields at PureOrigin"
+            alt={`Golden wheat fields at ${siteConfig.name}`}
             fill
             className="object-cover"
             priority
@@ -104,16 +100,8 @@ export function HomeContent() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {FALLBACK_PRODUCTS.map((item) => (
-              <Link key={item.slug} href={`/products/${item.slug}`} className="product-card group block">
-                <div className="relative aspect-square overflow-hidden bg-cream-dark">
-                  <Image src={item.img} alt={item.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 640px) 50vw, 25vw" />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-heading font-semibold text-forest-dark text-base mb-1">{item.name}</h3>
-                  <p className="text-lg font-bold text-forest">{item.price} <span className="text-xs font-normal text-earth-light">{t.products.perKg}</span></p>
-                </div>
-              </Link>
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
 

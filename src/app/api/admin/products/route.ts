@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { createServerClient } from '@supabase/ssr';
+import { isAdminUser } from '@/lib/supabase/admin';
 
 async function verifyAdmin(request: NextRequest) {
   const supabase = createServerClient(
@@ -14,7 +15,7 @@ async function verifyAdmin(request: NextRequest) {
     }
   );
   const { data: { user } } = await supabase.auth.getUser();
-  return user;
+  return user && isAdminUser(user.id) ? user : null;
 }
 
 // CREATE product
@@ -62,7 +63,11 @@ export async function POST(request: NextRequest) {
         is_active: v.is_active ?? true,
       }));
 
-      await supabase.from('product_variants').insert(variantData);
+      const { error: variantError } = await supabase.from('product_variants').insert(variantData);
+      if (variantError) {
+        await supabase.from('products').delete().eq('id', product.id);
+        return NextResponse.json({ success: false, error: variantError.message }, { status: 400 });
+      }
     }
 
     return NextResponse.json({ success: true, data: product });

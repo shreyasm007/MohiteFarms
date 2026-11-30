@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { createServerClient } from '@supabase/ssr';
+import { isAdminUser } from '@/lib/supabase/admin';
 
 async function verifyAdmin(request: NextRequest) {
   const supabase = createServerClient(
@@ -14,7 +15,7 @@ async function verifyAdmin(request: NextRequest) {
     }
   );
   const { data: { user } } = await supabase.auth.getUser();
-  return user;
+  return user && isAdminUser(user.id) ? user : null;
 }
 
 interface RouteParams {
@@ -57,16 +58,18 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       const existingIds = variants.filter((v: { id?: string }) => v.id).map((v: { id: string }) => v.id);
 
       // Delete removed variants
-      await supabase
+      let deleteQuery = supabase
         .from('product_variants')
         .delete()
-        .eq('product_id', id)
-        .not('id', 'in', `(${existingIds.join(',')})`);
+        .eq('product_id', id);
+      if (existingIds.length) deleteQuery = deleteQuery.not('id', 'in', `(${existingIds.join(',')})`);
+      const { error: deleteError } = await deleteQuery;
+      if (deleteError) return NextResponse.json({ success: false, error: deleteError.message }, { status: 400 });
 
       // Upsert variants
       for (const v of variants) {
         if (v.id) {
-          await supabase
+          const { error: variantError } = await supabase
             .from('product_variants')
             .update({
               sku: v.sku || null,
@@ -77,9 +80,11 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
               stock: v.stock || 0,
               is_active: v.is_active ?? true,
             })
-            .eq('id', v.id);
+            .eq('id', v.id)
+            .eq('product_id', id);
+          if (variantError) return NextResponse.json({ success: false, error: variantError.message }, { status: 400 });
         } else {
-          await supabase
+          const { error: variantError } = await supabase
             .from('product_variants')
             .insert({
               product_id: id,
@@ -91,6 +96,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
               stock: v.stock || 0,
               is_active: v.is_active ?? true,
             });
+          if (variantError) return NextResponse.json({ success: false, error: variantError.message }, { status: 400 });
         }
       }
     }

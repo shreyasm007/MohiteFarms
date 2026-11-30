@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
+import { emailLink, siteConfig, whatsappLink } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Shipping Policy',
-  description: 'PureOrigin shipping policy — delivery timelines, charges, and coverage.',
+  description: `${siteConfig.name} shipping policy — delivery timelines, charges, and coverage.`,
 };
 
 export default function ShippingPolicyPage() {
@@ -64,12 +65,12 @@ export default function ShippingPolicyPage() {
               <h2 className="font-heading font-semibold text-forest-dark text-lg mb-3">Questions?</h2>
               <p className="text-sm text-earth">
                 Contact us at{' '}
-                <a href="https://wa.me/918530345575" className="text-forest font-semibold hover:underline">
+                <a href={whatsappLink} className="text-forest font-semibold hover:underline">
                   WhatsApp
                 </a>{' '}
                 or{' '}
-                <a href="mailto:contact@mohitefarms.com" className="text-forest font-semibold hover:underline">
-                  contact@mohitefarms.com
+                <a href={emailLink} className="text-forest font-semibold hover:underline">
+                  {siteConfig.email}
                 </a>.
               </p>
             </div>

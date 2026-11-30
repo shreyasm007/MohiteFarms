@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { ProductDetail } from '@/components/products/ProductDetail';
 import type { Product } from '@/lib/types';
+import { siteConfig } from '@/lib/site-config';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -36,9 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: product.name,
-    description: product.short_description || product.description || `Buy ${product.name} from PureOrigin`,
+    description: product.short_description || product.description || `Buy ${product.name} from ${siteConfig.name}`,
     openGraph: {
-      title: `${product.name} | PureOrigin`,
+      title: `${product.name} | ${siteConfig.name}`,
       description: product.short_description || '',
       images: product.images?.[0] ? [product.images[0]] : [],
     },

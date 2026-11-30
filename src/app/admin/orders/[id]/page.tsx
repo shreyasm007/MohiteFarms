@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { notFound } from 'next/navigation';
 import { createServiceRoleClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/require-admin';
 import { formatPrice, formatDate } from '@/lib/utils';
 import { ArrowLeft, Package, MapPin, CreditCard } from 'lucide-react';
 import Link from 'next/link';
@@ -23,6 +24,7 @@ async function getOrder(id: string) {
 }
 
 export default async function AdminOrderDetailPage({ params }: Props) {
+  await requireAdmin();
   const { id } = await params;
   const order = await getOrder(id);
   if (!order) notFound();
@@ -85,6 +87,11 @@ export default async function AdminOrderDetailPage({ params }: Props) {
 
         {/* Sidebar */}
         <div className="space-y-6">
+          {order.notes && (
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-900 whitespace-pre-wrap">
+              {order.notes}
+            </div>
+          )}
           {/* Status Management */}
           <OrderStatusUpdater
             orderId={order.id}
